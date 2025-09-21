@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores Amarillas para Ti 💛</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: radial-gradient(circle at center, #fff8dc, #fdd835);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .content {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 600px;
+      text-align: center;
+      z-index: 10;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #d4af37;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: #5d4037;
+    }
+
+    /* 🌻 Girasoles en CSS */
+    .sunflower {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      animation: floatSun 20s linear infinite;
+    }
+
+    .petal {
+      position: absolute;
+      width: 20px;
+      height: 40px;
+      background: #fbc02d;
+      border-radius: 50% 50% 0 0;
+      transform-origin: bottom center;
+    }
+
+    .center {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 20px;
+      height: 20px;
+      background: #6d4c41;
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    @keyframes floatSun {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* 🎶 Reproductor oculto */
+    audio {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content">
+    <h1>Esta vez las Flores Amarillas serán asi 🌻</h1>
+    <p>
+      Porque simbolizan admiración, alegría y energía...<br>
+      Como lo que siento cuando estás cerca.<br><br>
+      Gracias por existir y llenarme de luz mi vida!. Te Amo tanto Corazón!!. 💛
+    </p>
+  </div>
+
+  <!-- 🎵 Canción -->
+  <audio controls autoplay loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+    Tu navegador no soporta el audio.
+  </audio>
+
+  <script>
+    const totalSunflowers = 20;
+
+    for (let i = 0; i < totalSunflowers; i++) {
+      const flower = document.createElement('div');
+      flower.classList.add('sunflower');
+
+      // Posición y animación aleatoria
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (10 + Math.random() * 10) + 's';
+      flower.style.top = Math.random() * 50 + 50 + 'vh';
+      flower.style.transform = `scale(${0.5 + Math.random() * 0.5})`;
+
+      // Crear pétalos
+      for (let j = 0; j < 12; j++) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        petal.style.transform = `rotate(${j * 30}deg) translateY(-20px)`;
+        flower.appendChild(petal);
+      }
+
+      // Centro del girasol
+      const center = document.createElement('div');
+      center.classList.add('center');
+      flower.appendChild(center);
+
+      document.body.appendChild(flower);
+    }
+  </script>
+</body>
+</html>
